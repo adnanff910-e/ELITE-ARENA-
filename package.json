@@ -1,0 +1,25 @@
+{
+  "name": "applet",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node -e \"const fs=require('fs'),p=require('path'),hasAndroid=fs.existsSync('app/build.gradle.kts'),skipAi=s=>{const n=s.split(p.sep).join('/');return !n.includes('/assets/aistudio')&&!n.startsWith('assets/aistudio')&&n!=='public/assets/aistudio';};fs.mkdirSync('dist',{recursive:true});if(hasAndroid)fs.mkdirSync('app/src/main/assets',{recursive:true});for(const f of ['index.html','admin.html','landing.html','server.mjs','firebase-applet-config.json','firestore.rules','firebase-blueprint.json','package.json','package-lock.json','Procfile'])if(fs.existsSync(f))fs.copyFileSync(f,p.join('dist',f));if(hasAndroid){for(const f of ['index.html','firebase-applet-config.json'])if(fs.existsSync(f))fs.copyFileSync(f,p.join('app/src/main/assets',f));}if(fs.existsSync('public')){fs.rmSync('dist/public/assets/aistudio',{recursive:true,force:true});fs.cpSync('public','dist/public',{recursive:true,force:true,filter:skipAi});if(hasAndroid){fs.rmSync('app/src/main/assets/public/assets/aistudio',{recursive:true,force:true});fs.cpSync('public','app/src/main/assets/public',{recursive:true,force:true,filter:skipAi});}}console.log(hasAndroid?'Build output ready in dist/ and app/src/main/assets/':'Build output ready in dist/');\"",
+    "lint": "eslint firestore.rules"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.16.0"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0"
+  }
+}
